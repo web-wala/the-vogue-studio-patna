@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vogue Studio — Boring Road, Patna | Unisex Salon, Bridal Makeup</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background:#fff7f2; color:#2b1a12; }
+  .wrap { max-width:1080px; margin:0 auto; background:#fff; min-height:100vh; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:28px 40px; background:#2b1a12; color:#fff; position:sticky; top:0; z-index:10; }
+  .logo { font-size:40px; font-weight:800; letter-spacing:1px; }
+  .logo span { color:#e8a34c; }
+  .logo small { display:block; font-size:20px; font-weight:400; color:#e8c9a0; letter-spacing:4px; }
+  .call-btn { background:#e8a34c; color:#2b1a12; border:none; font-size:26px; font-weight:700; padding:16px 30px; border-radius:40px; cursor:pointer; }
+  .hero { padding:70px 40px 50px; background:linear-gradient(160deg,#3a2417 0%,#7a3b1e 55%,#c96f2e 100%); color:#fff; text-align:center; }
+  .hero .tag { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4); padding:10px 26px; border-radius:30px; font-size:24px; margin-bottom:28px; }
+  .hero h1 { font-size:76px; line-height:1.15; font-weight:800; }
+  .hero h1 em { color:#ffd9a0; font-style:normal; }
+  .hero p { font-size:30px; color:#ffe9cf; margin:24px 0 36px; line-height:1.5; }
+  .hero .cta { display:flex; gap:20px; justify-content:center; }
+  .btn { font-size:30px; font-weight:700; padding:22px 44px; border-radius:50px; border:none; cursor:pointer; }
+  .btn-gold { background:#e8a34c; color:#2b1a12; }
+  .btn-line { background:transparent; color:#fff; border:2px solid #fff; }
+  .rating { margin-top:30px; font-size:26px; color:#ffe9cf; }
+  .rating b { color:#ffd166; font-size:30px; }
+  section { padding:56px 40px; }
+  h2 { font-size:52px; font-weight:800; margin-bottom:10px; }
+  .sub { font-size:28px; color:#8a6a52; margin-bottom:36px; line-height:1.45; }
+  .services { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .svc { border:2px solid #f0ddd0; border-radius:24px; padding:30px 28px; background:#fffaf6; }
+  .svc .icon { font-size:52px; }
+  .svc h3 { font-size:34px; margin:14px 0 8px; }
+  .svc p { font-size:25px; color:#7a5c46; line-height:1.45; min-height:72px; }
+  .svc .row { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .price { font-size:36px; font-weight:800; color:#b85c14; }
+  .price small { font-size:22px; color:#8a6a52; font-weight:400; }
+  .book-mini { background:#2b1a12; color:#fff; border:none; font-size:24px; font-weight:700; padding:12px 26px; border-radius:30px; cursor:pointer; }
+  .offer { background:#2b1a12; color:#fff; border-radius:24px; padding:36px; text-align:center; margin-top:28px; }
+  .offer h3 { font-size:40px; }
+  .offer p { font-size:28px; color:#ffd9a0; margin-top:10px; }
+  .booking { background:#fff7f2; }
+  .chips { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:28px; }
+  .chip { font-size:28px; font-weight:600; padding:16px 30px; border-radius:40px; border:2px solid #d9b48f; background:#fff; cursor:pointer; color:#5a3d28; }
+  .chip.sel { background:#b85c14; color:#fff; border-color:#b85c14; }
+  .slots { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+  .slot { font-size:28px; font-weight:600; text-align:center; padding:20px 0; border-radius:16px; border:2px solid #d9b48f; background:#fff; cursor:pointer; color:#5a3d28; }
+  .slot.sel { background:#b85c14; color:#fff; border-color:#b85c14; }
+  .slot.off { opacity:.35; text-decoration:line-through; }
+  .dates { display:flex; gap:16px; margin-bottom:28px; }
+  .date { flex:1; text-align:center; padding:18px 0; border-radius:16px; border:2px solid #d9b48f; background:#fff; cursor:pointer; }
+  .date.sel { background:#2b1a12; color:#fff; border-color:#2b1a12; }
+  .date b { display:block; font-size:30px; }
+  .date span { font-size:24px; color:#8a6a52; }
+  .date.sel span { color:#ffd9a0; }
+  form input { width:100%; font-size:30px; padding:24px 28px; border-radius:16px; border:2px solid #d9b48f; margin-bottom:20px; background:#fff; }
+  .book-big { width:100%; background:#25d366; color:#fff; font-size:34px; font-weight:800; padding:26px; border:none; border-radius:20px; cursor:pointer; }
+  .confirm { display:none; background:#e9f9ef; border:2px solid #25d366; border-radius:24px; padding:40px; text-align:center; margin-top:10px; }
+  .confirm.show { display:block; }
+  .confirm h3 { font-size:44px; color:#128c4a; }
+  .confirm p { font-size:30px; margin-top:14px; line-height:1.5; color:#2b1a12; }
+  .gallery { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .tile { height:340px; border-radius:24px; display:flex; align-items:flex-end; padding:26px; color:#fff; font-size:32px; font-weight:700; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+  .t1 { background:linear-gradient(160deg,#8a4b2a,#e8a34c); }
+  .t2 { background:linear-gradient(160deg,#5b3a6e,#c96f9e); }
+  .t3 { background:linear-gradient(160deg,#1e5b4a,#4cc98a); }
+  .t4 { background:linear-gradient(160deg,#274156,#5b9ec9); }
+  .why { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .why div { background:#fff7f2; border-radius:20px; padding:28px; }
+  .why b { font-size:32px; display:block; margin-bottom:8px; }
+  .why span { font-size:26px; color:#7a5c46; line-height:1.45; }
+  .visit { background:#2b1a12; color:#fff; text-align:center; }
+  .visit h2 { color:#fff; }
+  .visit p { font-size:30px; line-height:1.7; color:#ffe9cf; }
+  .visit .wa { display:inline-block; margin-top:28px; background:#25d366; color:#fff; font-size:32px; font-weight:800; padding:22px 48px; border-radius:50px; text-decoration:none; }
+  footer { text-align:center; padding:28px; font-size:24px; color:#8a6a52; background:#fff7f2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">THE VOGUE <span>STUDIO</span><small>UNISEX SALON &bull; PATNA</small></div>
+    <button class="call-btn" onclick="document.getElementById('booking').scrollIntoView()">Book Now</button>
+  </header>
+
+  <div class="hero">
+    <div class="tag">Unisex Salon &bull; Hair &bull; Makeup &bull; Skin &bull; Spa</div>
+    Patna's go-to look,<br><em>ek click mein.</em>
+    <p>Unisex salon — bridal aur party makeup, haircut, highlights, hydra facial, pedicure, manicure aur spa.<br>Online book karo, apna slot chuno, aaram se aao.</p>
+    <div class="cta">
+      <button class="btn btn-gold" onclick="document.getElementById('booking').scrollIntoView()">Appointment Book Karo</button>
+      <button class="btn btn-line" onclick="document.getElementById('services').scrollIntoView()">Services Dekho</button>
+    </div>
+    <div class="rating"><b>4.9&#9733; Rated</b> &nbsp;·&nbsp; 500+ Clients &nbsp;·&nbsp; Unisex Salon, Boring Road, Patna</div>
+  </div>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <p class="sub">Har service ka price pehle se clear — koi hidden charge nahi. Jo pasand aaye, book karo.</p>
+    <div class="services">
+      <div class="svc"><div class="icon">&#9996;</div><h3>Hair Cut</h3><p>Stylish cuts — wash + blow-dry ke saath.</p><div class="row"><div class="price">&#8377;199 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#127912;</div><h3>Highlights</h3><p>Sun-kissed highlights — baalon mein natural shine aur depth.</p><div class="row"><div class="price">&#8377;1,499 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#10024;</div><h3>Hydra Facial</h3><p>Deep-cleanse aur hydration — glowing, fresh skin.</p><div class="row"><div class="price">&#8377;999 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#128132;</div><h3>Cleanup</h3><p>Skin cleanup — fresh aur clear skin ke liye.</p><div class="row"><div class="price">&#8377;499 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#128112;</div><h3>Bridal Makeup</h3><p>Complete bridal look — HD makeup, hairstyling, draping.</p><div class="row"><div class="price">&#8377;4,999 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#129492;</div><h3>Party Makeup</h3><p>Party aur function ke liye flawless makeup — long-lasting glow.</p><div class="row"><div class="price">&#8377;999 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#128133;</div><h3>Pedicure & Manicure</h3><p>Nail care, pedicure aur manicure — haathon-pairon ko naya style.</p><div class="row"><div class="price">&#8377;299 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+      <div class="svc"><div class="icon">&#128135;</div><h3>Waxing & Spa</h3><p>Gentle waxing aur relaxing spa — smooth, fresh skin.</p><div class="row"><div class="price">&#8377;199 <small>se shuru</small></div><button class="book-mini">Book &rarr;</button></div></div>
+    </div>
+    <div class="offer"><h3>4.9&#9733; Rated — 500+ Happy Clients</h3><p>Patna's go-to unisex salon — bridal, party makeup, hair, skin &amp; spa. Appointment ke liye DM ya call karein.</p></div>
+  </section>
+
+  <section class="booking" id="booking">
+    <h2>Appointment Book Karo</h2>
+    <p class="sub">Service chuno, date aur time select karo — 30 second mein booking done.</p>
+    <div class="chips" id="svc-chips">
+      <button class="chip sel">Hair Cut &#8377;199</button>
+      <button class="chip">Highlights &#8377;1,499</button>
+      <button class="chip">Hydra Facial &#8377;999</button>
+      <button class="chip">Cleanup &#8377;499</button>
+      <button class="chip">Bridal &#8377;4,999</button>
+      <button class="chip">Party Makeup &#8377;999</button>
+    </div>
+    <div class="dates">
+      <div class="date sel"><b>Aaj</b><span>2 Dec</span></div>
+      <div class="date"><b>Kal</b><span>3 Dec</span></div>
+      <div class="date"><b>Fri</b><span>4 Dec</span></div>
+      <div class="date"><b>Sat</b><span>5 Dec</span></div>
+    </div>
+    <div class="slots" id="slots">
+      <div class="slot">10:00 AM</div>
+      <div class="slot">11:30 AM</div>
+      <div class="slot sel">1:00 PM</div>
+      <div class="slot">2:30 PM</div>
+      <div class="slot">4:00 PM</div>
+      <div class="slot">5:30 PM</div>
+      <div class="slot">7:00 PM</div>
+      <div class="slot off">8:30 PM</div>
+    </div>
+    <form onsubmit="return false;">
+      <input type="text" id="cust-name" placeholder="Apna naam likho">
+      <input type="tel" placeholder="Mobile number">
+      <button class="book-big" id="book-btn" type="button">Confirm Appointment — Hair Cut &#8377;199</button>
+    </form>
+    <div class="confirm" id="confirm">
+      <h3>Appointment Confirmed!</h3>
+      <p id="confirm-line"><b>Aapki booking</b> — Hair Cut, aaj 1:00 PM<br>The Vogue Studio, Patna<br>Confirmation WhatsApp par bhej di gayi hai.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hamara Kaam</h2>
+    <p class="sub">Gallery dekho — real transformations, real customers.</p>
+    <div class="gallery">
+      <div class="tile t1">Highlights<br>Shine</div>
+      <div class="tile t2">Bridal<br>Makeover</div>
+      <div class="tile t3">Hydra Facial<br>Glow</div>
+      <div class="tile t4">Party<br>Makeup</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Kyunki hum alag hain</h2>
+    <div class="why">
+      <div><b>4.9&#9733; Rated</b><span>4.9 rated, 500+ happy clients — Patna ka bharosa.</span></div>
+      <div><b>On-Time Slots</b><span>Apna time chuno — intezaar nahi, seedha chair pe baitho.</span></div>
+      <div><b>Branded Products</b><span>Professional products — har service mein.</span></div>
+      <div><b>WhatsApp Booking</b><span>Confirmation aur reminder — sab WhatsApp par.</span></div>
+    </div>
+  </section>
+
+  <section class="visit">
+    <h2>Visit Karo</h2>
+    <p>The Vogue Studio — 21 A N Path, Boring Road, Patna, Bihar<br>Open Daily: 11:00 AM – 8:00 PM<br>Call: +91 93042 28229</p>
+    <a class="wa" href="https://wa.me/919304228229?text=Namaste%2C%20mujhe%20The%20Vogue%20Studio%20mein%20appointment%20book%20karni%20hai." target="_blank" rel="noopener">WhatsApp par Book Karo &rarr;</a>
+  </section>
+
+  <footer>The Vogue Studio, Patna &bull; Demo website — Web Wala dwara banayi gayi</footer>
+</div>
+<script>
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('sel')); c.classList.add('sel');
+    document.getElementById('book-btn').textContent = 'Confirm Appointment — ' + c.textContent.trim();
+  }));
+  document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => {
+    if (s.classList.contains('off')) return;
+    document.querySelectorAll('.slot').forEach(x => x.classList.remove('sel')); s.classList.add('sel');
+  }));
+  document.querySelectorAll('.date').forEach(d => d.addEventListener('click', () => {
+    document.querySelectorAll('.date').forEach(x => x.classList.remove('sel')); d.classList.add('sel');
+  }));
+  document.getElementById('book-btn').addEventListener('click', () => {
+    const svc = (document.querySelector('.chip.sel') || {}).textContent || 'Hair Cut';
+    const slot = (document.querySelector('.slot.sel') || {}).textContent || '1:00 PM';
+    const day = (document.querySelector('.date.sel b') || {}).textContent || 'Aaj';
+    const nm = document.getElementById('cust-name') ? document.getElementById('cust-name').value.trim() : '';
+    const who = nm || 'Aap';
+    document.getElementById('confirm-line').innerHTML = '<b>' + who + '</b> — ' + svc.trim() + ', ' + day.trim() + ' ' + slot.trim() + '<br>The Vogue Studio<br>Confirmation WhatsApp par bhej di gayi hai.';
+    document.getElementById('confirm').classList.add('show');
+    document.getElementById('confirm').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
